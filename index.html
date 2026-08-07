@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- skill:chrome -->
+<style>
+/* Credit line — bottom-right */
+.design-ui-credit {
+  position: fixed;
+  bottom: 12px;
+  right: 12px;
+  font: 11px/1 system-ui, sans-serif;
+  color: rgba(128,128,128,0.5);
+  pointer-events: none;
+  z-index: 2147483647;
+  transition: opacity 0.4s ease;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* Hide chrome on touch devices */
+@media (hover: none) {
+  .design-ui-credit { display: none; }
+}
+
+/* Print fixes */
+@media print {
+  * {
+    transition: none !important;
+    animation: none !important;
+    box-shadow: none !important;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .design-ui-credit { display: none !important; }
+}
+
+</style>
+<script>
+(function () {
+    // Design-ui pages are single compositions, so the whole body is editable.
+    function markEditable() {
+        document.body.classList.add('artifact-editable');
+    }
+
+    // Credit badge with idle-fade. Hover devices only.
+    function initChromeUI() {
+        if (!matchMedia('(hover: hover)').matches) return;
+
+        var credit = document.createElement('div');
+        credit.className = 'design-ui-credit';
+        credit.setAttribute('aria-hidden', 'true');
+        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
+        document.body.appendChild(credit);
+
+        var timer = null;
+        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
+        fade(true);
+        var show = function () {
+            fade(false);
+            clearTimeout(timer);
+            timer = setTimeout(function () { fade(true); }, 3000);
+        };
+        document.addEventListener('mousemove', show);
+        show();
+    }
+
+    function init() {
+        markEditable();
+        initChromeUI();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+})();
+
+</script>
+<!-- /skill:chrome -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Árvore de influência · Teologia Histórica</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f4f1f7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Árvore">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:oklch(96.8% 0.006 300);
+  --surf:oklch(99.2% 0.003 300);
+  --surf2:oklch(94.5% 0.008 300);
+  --ink:oklch(21% 0.020 300);
+  --ink2:oklch(38% 0.017 300);
+  --muted:oklch(54% 0.014 300);
+  --faint:oklch(69% 0.011 300);
+  --rule:oklch(89% 0.008 300);
+  --rule2:oklch(93.5% 0.006 300);
+  --lin:oklch(45% 0.115 152);
+  --lin2:oklch(62% 0.075 152);
+  --opp:oklch(51% 0.155 40);
+  --opp2:oklch(66% 0.11 40);
+  --cond:oklch(42% 0.128 322);
+  --cond2:oklch(60% 0.09 322);
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Newsreader",Georgia,serif;
+  --eo:cubic-bezier(.22,1,.36,1);
+  --eq:cubic-bezier(.25,1,.5,1);
+  --st:env(safe-area-inset-top,0px);
+  --sb:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;
+  -webkit-font-smoothing:antialiased;font-optical-sizing:auto;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+}
+h1,h2,h3{margin:0;text-wrap:balance}p{margin:0}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+:focus-visible{outline:2.5px solid var(--lin);outline-offset:2px;border-radius:6px}
+
+/* ---------- chrome ---------- */
+.bar{
+  position:fixed;top:0;left:0;right:0;z-index:40;
+  padding-top:var(--st);
+  background:color-mix(in oklch,var(--bg) 90%,transparent);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);
+}
+.bar .in{display:flex;align-items:center;gap:9px;height:52px;padding:0 12px}
+.ttl{flex:1;min-width:0;line-height:1.05}
+.ttl b{display:block;font-family:var(--serif);font-weight:600;font-size:.9375rem;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{display:block;font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:650;margin-top:2px}
+.ib{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--rule);color:var(--ink2);flex:none;background:var(--surf);transition:background .15s var(--eq)}
+.ib:active{background:var(--surf2)}
+.ib[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#install{display:none;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:.8125rem;font-weight:560;flex:none}
+#install.on{display:inline-flex}
+
+/* ---------- canvas ---------- */
+#stage{position:fixed;inset:0;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+#tree{position:absolute;top:0;left:0;transform-origin:0 0;will-change:transform}
+
+.band{fill:oklch(94.2% 0.010 300)}
+.bandline{stroke:var(--rule);stroke-width:1}
+.bandlabel{font-family:var(--serif);font-size:13px;letter-spacing:.14em;text-transform:uppercase;fill:var(--muted);font-weight:500}
+.zoneline{stroke:var(--rule2);stroke-width:1;stroke-dasharray:1 7}
+.zonecap{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.tick{font-size:10px;fill:var(--faint);font-variant-numeric:tabular-nums}
+
+.edge{fill:none;stroke-width:1.5;transition:opacity .26s var(--eq),stroke-width .2s var(--eq)}
+.edge.lin{stroke:var(--lin2)}
+.edge.opp{stroke:var(--opp2);stroke-dasharray:5 4}
+.edge.cond{stroke:var(--cond2);stroke-dasharray:1.5 4;stroke-width:2;stroke-linecap:round}
+.node{cursor:pointer}
+.hit{fill:transparent}
+.nm{font-size:12px;font-weight:550;fill:var(--ink);paint-order:stroke fill;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.dt{font-size:9.5px;fill:var(--muted);paint-order:stroke fill;stroke:var(--bg);stroke-width:3.6px;stroke-linejoin:round;font-variant-numeric:tabular-nums}
+.mk{transition:opacity .26s var(--eq)}
+.node.iso .mk{opacity:.5}
+svg.foc .edge{opacity:.045}
+svg.foc .edge.on{opacity:1;stroke-width:2.4}
+svg.foc .node text,svg.foc .node .mk{opacity:.11}
+svg.foc .node.on text,svg.foc .node.on .mk{opacity:1}
+svg.foc .node.sel .nm{font-weight:720;font-size:13.5px}
+svg.hl .edge.lin,svg.ho .edge.opp,svg.hc .edge.cond{opacity:0!important}
+svg.foc .node.hit2 text,.node.hit2 .mk{opacity:1}
+
+/* ---------- zoom pad ---------- */
+.zpad{
+  position:fixed;right:12px;bottom:calc(20px + var(--sb));z-index:35;
+  display:grid;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;
+  box-shadow:0 2px 10px oklch(21% 0.02 300 / .07);
+}
+.zpad button{width:42px;height:42px;background:var(--surf);display:grid;place-items:center;color:var(--ink2)}
+.zpad button:active{background:var(--surf2)}
+
+/* ---------- sheets ---------- */
+.scrim{position:fixed;inset:0;z-index:44;background:oklch(21% 0.02 300 / .28);opacity:0;pointer-events:none;transition:opacity .28s var(--eq)}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:45;
+  background:var(--bg);border-top:1px solid var(--rule);
+  border-radius:20px 20px 0 0;
+  max-height:min(82vh,760px);display:flex;flex-direction:column;
+  transform:translateY(101%);transition:transform .34s var(--eo);
+  box-shadow:0 -6px 28px oklch(21% 0.02 300 / .10);
+  padding-bottom:var(--sb);touch-action:pan-y;
+}
+.sheet.on{transform:none}
+.grab{padding:9px 0 3px;display:grid;place-items:center;flex:none;cursor:grab}
+.grab i{width:38px;height:4px;border-radius:99px;background:var(--rule);display:block}
+.sc{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 20px 26px;overscroll-behavior:contain}
+@media (min-width:820px){
+  .sheet{left:auto;right:0;top:0;bottom:0;width:390px;max-height:none;border-radius:0;border-top:none;border-left:1px solid var(--rule);transform:translateX(101%)}
+  .sheet.on{transform:none}
+  .grab{display:none}
+  .sc{padding:calc(22px + var(--st)) 26px 40px}
+}
+
+.kind{display:inline-flex;align-items:center;gap:8px;font-size:.6875rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:99px;flex:none;background:var(--ink)}
+.dot.heresia{background:var(--bg);border:2.2px solid var(--opp)}
+.dot.movimento{background:var(--bg);border:2px dashed var(--ink2)}
+.dot.concilio{background:var(--cond);border-radius:1.5px;rotate:45deg;width:8px;height:8px}
+.dot.documento{background:var(--bg);border:2.2px solid var(--cond);border-radius:2px}
+.dnm{font-family:var(--serif);font-weight:400;font-size:1.875rem;line-height:1.05;letter-spacing:-.02em;margin-top:8px}
+.ddt{font-size:.8125rem;color:var(--muted);margin-top:6px;font-variant-numeric:tabular-nums}
+.dno{font-family:var(--serif);font-size:1.125rem;line-height:1.52;color:var(--ink2);margin-top:15px;text-wrap:pretty}
+.dcap{display:inline-block;margin-top:14px;font-size:.75rem;color:var(--muted);border:1px solid var(--rule);border-radius:99px;padding:4px 11px}
+.rel{margin-top:22px}
+.rel h4{font-size:.6875rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;padding-bottom:7px;border-bottom:1px solid var(--rule)}
+.rel.lin h4{color:var(--lin)}.rel.opp h4{color:var(--opp)}.rel.cond h4{color:var(--cond)}
+.rel button{display:block;width:100%;text-align:left;padding:11px 0;border-bottom:1px solid var(--rule2)}
+.rel strong{display:block;font-size:.9375rem;font-weight:560}
+.rel span{display:block;font-size:.8125rem;color:var(--muted);font-family:var(--serif);line-height:1.45;margin-top:3px}
+.nolink{margin-top:22px;border-top:1px solid var(--rule);padding-top:15px;font-family:var(--serif);font-style:italic;color:var(--muted);line-height:1.5}
+
+/* list sheet */
+.sh-h{font-family:var(--serif);font-size:1.625rem;font-weight:400;letter-spacing:-.018em;line-height:1.05}
+.sh-s{font-size:.875rem;color:var(--muted);line-height:1.5;margin-top:8px}
+.srch{display:flex;align-items:center;gap:9px;background:var(--surf);border:1px solid var(--rule);border-radius:11px;padding:0 12px;height:42px;margin-top:14px;position:sticky;top:0;z-index:5}
+.srch input{border:none;background:none;flex:1;font:inherit;font-size:.9375rem;min-width:0;user-select:text;-webkit-user-select:text}
+.srch input:focus{outline:none}
+.srch svg{color:var(--faint);flex:none}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 20px 4px;margin:0 -20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.c{flex:none;padding:6px 13px;border-radius:99px;border:1px solid var(--rule);background:var(--surf);font-size:.8125rem;font-weight:520;white-space:nowrap;min-height:32px}
+.c[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.erah{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:24px 0 2px;padding-top:13px;border-top:1px solid var(--rule)}
+.erah h3{font-family:var(--serif);font-size:1.125rem;font-weight:500}
+.erah span{font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:650}
+.row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--rule2)}
+.row .n{flex:1;font-size:.9375rem;font-weight:520;line-height:1.3}
+.row .d{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.none{font-family:var(--serif);font-style:italic;color:var(--muted);padding:30px 0;text-align:center}
+
+/* legend sheet */
+.lg{display:flex;align-items:center;gap:11px;width:100%;padding:12px 0;border-bottom:1px solid var(--rule2);text-align:left}
+.lg .dash{width:26px;flex:none;border-top-width:2.5px;border-top-style:solid}
+.lg[data-t="lin"] .dash{border-color:var(--lin)}
+.lg[data-t="opp"] .dash{border-color:var(--opp);border-top-style:dashed}
+.lg[data-t="cond"] .dash{border-color:var(--cond);border-top-style:dotted;border-top-width:3px}
+.lg .tx{flex:1}
+.lg .tx b{display:block;font-size:.9375rem;font-weight:550}
+.lg .tx i{display:block;font-style:normal;font-size:.8125rem;color:var(--muted);line-height:1.4;margin-top:2px}
+.lg .sw{font-size:.75rem;color:var(--muted);font-weight:600;flex:none}
+.lg[aria-pressed="false"]{opacity:.42}
+.zone{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--rule)}
+.zone div{padding:13px 0;border-bottom:1px solid var(--rule2)}
+.zone b{display:block;font-size:.6875rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;margin-bottom:5px}
+.zone span{font-size:.875rem;color:var(--muted);line-height:1.5}
+.zl b{color:var(--lin)}.zc b{color:var(--cond)}.zr b{color:var(--opp)}
+.warn{font-family:var(--serif);font-size:1.0625rem;line-height:1.5;color:var(--ink2);background:var(--surf);border:1px solid var(--rule);border-radius:13px;padding:15px 16px;margin-top:18px}
+.meth{font-size:.875rem;line-height:1.6;color:var(--muted);margin-top:16px}
+.meth b{color:var(--ink2);font-weight:600}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:18px}
+.stg div{background:var(--bg);padding:12px 13px}
+.stg b{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
+.stg span{display:block;font-size:.6875rem;color:var(--muted);margin-top:5px;line-height:1.25}
+
+.hint{
+  position:fixed;left:50%;translate:-50% 0;bottom:calc(22px + var(--sb));z-index:30;
+  background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:99px;font-size:.8125rem;font-weight:500;
+  opacity:0;pointer-events:none;transition:opacity .4s var(--eq);
+}
+.hint.on{opacity:.94}
+</style>
+</head>
+<body>
+
+<div id="stage"><svg id="tree"></svg></div>
+
+<header class="bar">
+  <div class="in">
+    <div class="ttl"><b>Árvore de influência</b><span>Allison · Teologia Histórica</span></div>
+    <button id="install"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16"/></svg>Instalar</button>
+    <button class="ib" id="bSearch" aria-label="Buscar"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="ib" id="bLegend" aria-label="Legenda e filtros"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg></button>
+  </div>
+</header>
+
+<div class="zpad">
+  <button id="zin" aria-label="Aproximar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></svg></button>
+  <button id="zout" aria-label="Afastar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+  <button id="zfit" aria-label="Ver tudo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15"/></svg></button>
+</div>
+
+<div class="hint" id="hint"></div>
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="shDetail"><div class="grab"><i></i></div><div class="sc" id="scDetail"></div></section>
+<section class="sheet" id="shList"><div class="grab"><i></i></div><div class="sc" id="scList"></div></section>
+<section class="sheet" id="shLegend"><div class="grab"><i></i></div><div class="sc" id="scLegend"></div></section>
+
+<script>
+/* ===== dados: [id, "Rótulo|linhas", datas, ano, coluna, tipo, cap, nota, dy] ===== */
+const N=[
+["docetismo","Docetismo","início do séc. 1",105,11,"heresia",17,"Cristo apenas parecia humano: se a matéria é má, a encarnação seria ilusão. Condenado pela igreja primitiva, mas ressurgiu em toda época."],
+["clemroma","Clemente|de Roma","final do séc. 1",96,3,"pessoa",3,"Pai apostólico. Na Carta aos Coríntios (c. 96) já trata as Escrituras como “verdadeiras e concebidas pelo Espírito Santo”."],
+["inacio","Inácio","m. 110/115",112,2,"pessoa",27,"Seis cartas a igrejas e uma a Policarpo. Delas nasce o monoepiscopado, o bispo único à frente da igreja local."],
+["papias","Papias","séc. 1-2",118,1,"pessoa",31,"Sobrevive em fragmentos. Testemunha do pré-milenarismo primitivo. Eusébio o descartou como “homem de inteligência bastante limitada”."],
+["policarpo","Policarpo|de Esmirna","m. c. 155",142,2,"pessoa",0,"Pai apostólico, Carta aos filipenses. O elo humano entre os apóstolos e Ireneu, e por Ireneu com todo o resto."],
+["gnosticismo","Gnosticismo","início do séc. 2",134,10,"heresia",17,"Matriz de heresias: dualismo metafísico, dois deuses, Cristo docético e uma gnōsis secreta que salva."],
+["marciao","Marcião","m. c. 154",150,8,"heresia",2,"Rejeitou todo o Antigo Testamento. Seu cânon mutilado obrigou a igreja a definir o cânon correto: a heresia que produziu a Bíblia."],
+["justino","Justino Mártir","m. 165",152,4,"pessoa",9,"Converteu-se como filósofo e leu o cristianismo como a verdadeira filosofia. Traçou paralelos entre cosmovisão cristã e platônica."],
+["montanismo","Montanismo","meados do séc. 2",168,9,"heresia",20,"Montano, Prisca e Maximila como porta-vozes do Espírito. Visões, línguas, ascetismo e a Nova Jerusalém descendo na Frígia."],
+["taciano","Taciano","m. 185",176,4,"pessoa",8,"Discípulo de Justino. O Diatessaron é a primeira harmonia dos Evangelhos. Anos mais tarde apostatou para o gnosticismo.",8],
+["ireneu","Ireneu de Lião","c. 130-c. 200",182,2,"pessoa",17,"Contra as heresias, a refutação sistemática do gnosticismo. Sua doutrina da recapitulação: Cristo retraça e desfaz o ciclo de Adão."],
+["clemalex","Clemente de|Alexandria","m. 215",200,0,"pessoa",8,"Diretor da escola catequética de Alexandria. Cristo como o instrutor; combate ao gnosticismo."],
+["tertuliano","Tertuliano","160-240",203,4,"pessoa",11,"Primeiro líder cristão a escrever em latim. Cunhou trinitas. Anos mais tarde converteu-se ao montanismo."],
+["hipolito","Hipólito","c. 170-c. 236",208,3,"pessoa",11,"Catalogou as heresias do primeiro século até a sua época, e é por ele que conhecemos o monarquianismo dinamista por dentro."],
+["monarq","Monarquianismo","sécs. 2-3",218,9,"heresia",11,"Teódoto e Paulo de Samosata de um lado, Práxeas, Noeto e Sabélio de outro. “Deus é um” levado a ponto de dissolver o Filho e o Espírito."],
+["origenes","Orígenes","c. 185-254",222,0,"pessoa",8,"O maior estudioso da igreja primitiva. Alegoria, crítica textual, primeiro tratamento sistemático das doutrinas. E a teoria do resgate pago a Satanás."],
+["cipriano","Cipriano|de Cartago","m. 251",250,4,"pessoa",26,"Da unidade da igreja. Sua resposta aos que apostataram na perseguição de Décio moldou a estrutura hierárquica do catolicismo."],
+["ario","Ário / arianismo","c. 250-c. 336",300,9,"heresia",11,"O Filho como ser criado, de essência diferente da do Pai. Sobreviveu meio século depois de condenado, e ainda hoje em seitas."],
+["eusebio","Eusébio|de Cesareia","c. 263-c. 340",312,1,"pessoa",2,"História eclesiástica, a fonte de quase tudo o que sabemos dos três primeiros séculos. Conselheiro de Constantino."],
+["niceia","Concílio|de Niceia","325",325,5,"concilio",11,"Primeiro concílio ecumênico, 318 bispos, convocado por Constantino. Homoousios: o Filho é da mesma natureza que o Pai."],
+["atanasio","Atanásio","c. 296-373",336,1,"pessoa",11,"Secretário em Niceia aos vinte e poucos anos, e depois cinco exílios pela fé nicena. A vitória da cristologia ortodoxa é em boa parte teimosia dele."],
+["apolinario","Apolinarismo","c. 310-c. 390",352,10,"heresia",17,"O Filho encarnado assumiu corpo, mas não alma humana. Apolinário era bispo de Laodiceia e amigo de Atanásio: a heresia veio de dentro."],
+["gregnaz","Gregório|de Nazianzo","c. 330-c. 390",362,2,"pessoa",17,"Capadócio chamado “o Teólogo”. “O que não foi assumido, não foi curado”: a frase que fechou o apolinarismo."],
+["basilio","Basílio,|o Grande","séc. 4",360,1,"pessoa",20,"Capadócio, irmão de Gregório de Nissa. A defesa da divindade do Espírito Santo passa por ele.",-16],
+["gregnissa","Gregório|de Nissa","c. 331-c. 395",366,0,"pessoa",11,"Capadócio. Trindade, doutrina de Deus, vida contemplativa, e a primeira tentativa de teologia sistemática para a igreja."],
+["cp1","Constantinopla I","381",381,6,"concilio",20,"Segundo concílio ecumênico, mais de 150 bispos. Ratificou Niceia, condenou o apolinarismo, afirmou a divindade do Espírito contra os pneumatomaquianos."],
+["ambrosio","Ambrósio","c. 339-397",370,3,"pessoa",11,"Bispo de Milão, expositor das Escrituras e adversário do arianismo. Sua pregação foi, em parte, a causa da conversão de Agostinho."],
+["jeronimo","Jerônimo","c. 345-420",382,1,"pessoa",2,"A Vulgata, traduzida do hebraico e do grego. Defendeu que a igreja usasse o cânon hebraico, sem os apócrifos: perdeu em Trento, ganhou na Reforma.",16],
+["ticonio","Ticônio","séc. 4",388,0,"pessoa",8,"Donatista. Suas sete regras de interpretação e a leitura espiritual de Apocalipse 20 moldaram a hermenêutica e a escatologia de Agostinho.",14],
+["teodmops","Teodoro de|Mopsuéstia","c. 350-428",392,8,"pessoa",8,"Rejeitou a alegoria alexandrina e defendeu a leitura literal. Sua doutrina da encarnação foi condenada duas vezes, em Éfeso e em Constantinopla II."],
+["agostinho","Agostinho|de Hipona","354-430",402,3,"pessoa",16,"O eixo do livro inteiro. Pecado original, graça, predestinação, sacramentos, amilenarismo, filosofia da história. Alimentou a teologia católica e a protestante."],
+["pelagio","Pelagianismo","354-420/440",404,11,"heresia",16,"Pelágio ofendeu-se com uma oração de Agostinho e negou o pecado original. Graça como ajuda externa, ênfase no livre-arbítrio."],
+["cassiano","João Cassiano","c. 360-c. 430",412,10,"pessoa",22,"Monge que organizou a vida monástica e atacou a doutrina da graça de Agostinho. Sua posição intermediária virou o semipelagianismo."],
+["cartago","Concílio|de Cartago","418",418,5,"concilio",16,"Condenou o pelagianismo em definitivo. Não impediu que ele voltasse, modificado, em quase toda teologia liberal."],
+["cirilo","Cirilo de|Alexandria","278-444",422,1,"pessoa",17,"Doze anátemas contra Nestório e, por intriga política, um concílio inteiro convocado para condená-lo."],
+["nestorio","Nestorianismo","fim séc. 4 - séc. 5",428,9,"heresia",17,"Nestório foi acusado de afirmar duas pessoas em Cristo, uma divina e outra humana, cooperando. Mais tarde negou ter defendido isso."],
+["efeso","Concílio|de Éfeso","431",431,6,"concilio",17,"Terceiro concílio, mais de 200 bispos, presidido por Cirilo. Maria theotokos e a unidade da pessoa de Cristo."],
+["eutico","Eutiquianismo","c. 378-454",442,10,"heresia",17,"Êutico era abade e defendeu a fusão das duas naturezas numa terceira, híbrida. O erro simétrico ao de Nestório."],
+["leao","Leão Magno","m. 461",452,3,"pessoa",17,"Convenceu Átila a não atacar Roma e escreveu o Tomo, texto-padrão da cristologia ortodoxa. Opôs-se ao pelagianismo e ao eutiquianismo."],
+["calcedonia","Concílio|de Calcedônia","451",458,5,"concilio",17,"Mais de 350 bispos. União hipostática: duas naturezas na única pessoa. Varreu de uma vez arianismo, apolinarismo, nestorianismo e eutiquianismo.",20],
+["orange","Sínodo|de Orange","529",529,6,"concilio",22,"Encerrou a controvérsia semipelagiana. A igreja medieval, na prática, voltaria ao meio-termo assim mesmo."],
+["gregmagno","Gregório Magno","c. 540-604",575,3,"pessoa",27,"Bispo de Roma a partir de 590. Evangelização, monasticismo e, sobretudo, administração: o papado como instituição começa a tomar forma."],
+["pseudodion","Pseudo-Dionísio","séc. 6",555,8,"pessoa",14,"Suposto convertido de Paulo em Atenas (At 17.34). As hierarquias celestes e a via mística vêm dele, sob nome emprestado."],
+["monotelismo","Monotelismo","séc. 7",655,10,"heresia",17,"Cristo teria uma só vontade depois da encarnação. Último capítulo da série calcedoniana."],
+["cp3","Constantinopla III","680-681",682,5,"concilio",17,"Cerca de 175 bispos, com um único assunto. Duas naturezas exigem duas vontades."],
+["erigena","João Escoto|Erígena","séc. 9",850,8,"pessoa",29,"Irlandês na França. Traduziu Pseudo-Dionísio para o latim e escreveu sobre livre-arbítrio, predestinação radical e eucaristia."],
+["focio","Fócio","c. 810-c. 895",872,11,"pessoa",11,"Patriarca de Constantinopla. O filioque, o acréscimo ocidental ao credo, é a fratura que ele torna irreversível."],
+["escolcat","Escolástica|católica","sécs. 11-16",1195,7,"movimento",9,"Fé e razão compatibilizadas, primeiro com lógica, depois com Aristóteles. Método de listas de questões, objeções e respostas."],
+["anselmo","Anselmo|de Cantuária","c. 1033-1109",1072,2,"pessoa",18,"“A fé em busca de inteligência.” Argumento ontológico e teoria da satisfação, que derruba o resgate pago a Satanás."],
+["abelardo","Pedro Abelardo","1079-1142",1112,9,"pessoa",18,"Sic et non: justapôs autoridades contraditórias sem sintetizá-las, de propósito. Teoria da influência moral para a expiação."],
+["bernardo","Bernardo|de Claraval","1090-1153",1122,4,"pessoa",24,"Sermões sobre Cântico dos Cânticos e a Segunda Cruzada. Foi ele quem empurrou a igreja a condenar Abelardo."],
+["hugo","Hugo de|São Vítor","m. 1142",1132,0,"pessoa",8,"Devolveu o sentido literal ao estudo da Bíblia e fundou a escola vitorina. Sua obra sobre os sacramentos é a primeira suma medieval."],
+["lombardo","Pedro Lombardo","c. 1100-1160",1148,7,"pessoa",29,"As Sentenças viraram o manual padrão de teologia até a Reforma. Primeiro a fixar a lista dos sete sacramentos."],
+["ricardo","Ricardo de|São Vítor","m. 1173",1162,0,"pessoa",11,"Vitorino. Raciocínio complexo sobre por que Deus precisa ser trino, e contribuições decisivas à teologia mística."],
+["andre","André de|São Vítor","m. 1175",1170,1,"pessoa",8,"Mais do que qualquer outro intérprete medieval, concentrou-se no sentido literal. Comentou o Octateuco."],
+["joaquim","Joaquim de Fiore","c. 1135-1202",1178,11,"pessoa",31,"Abade cisterciense. Três eras (Pai, Filho, Espírito) e o cálculo de 1260 para o início da terceira. Rachou o amilenarismo dominante."],
+["latrao4","Quarto Concílio|de Latrão","1215",1215,5,"concilio",29,"Cerca de 500 participantes, convocado por Inocêncio III. Primeira formulação oficial da transubstanciação; confissão e comunhão anuais."],
+["boaventura","Boaventura","1217-1274",1240,0,"pessoa",9,"Segundo fundador dos franciscanos, agostiniano e neoplatônico. Resistiu ao renascimento aristotélico que tomava conta dos contemporâneos."],
+["aquino","Tomás|de Aquino","1225-1274",1248,7,"pessoa",9,"Fundiu teologia cristã e filosofia aristotélica. A Suma teológica. Em 1879 o tomismo foi declarado eternamente válido para Roma."],
+["escoto","João Duns|Escoto","c. 1265-1308",1288,8,"pessoa",9,"Franciscano, lecionou em Oxford, Paris e Colônia. Prova da existência de Deus, realismo contra nominalismo, imaculada conceição."],
+["lyra","Nicolau de Lyra","c. 1270-1349",1305,1,"pessoa",8,"Franciscano de Paris. Um comentário de sucesso sobre toda a Bíblia, centrado no significado literal do texto."],
+["wycliffe","John Wycliffe","c. 1330-1384",1358,3,"pessoa",4,"Oxford. Escritura como autoridade final e suprema; ataque à transubstanciação e ao papado. Condenado postumamente, ossos exumados e queimados."],
+["huss","João Huss","c. 1372-1415",1392,3,"pessoa",4,"Reitor em Praga, baseou-se em Wycliffe, chamou papas de hereges. Queimado em Constança em 1415, com salvo-conduto no bolso."],
+["constanca","Concílio|de Constança","1415",1415,6,"concilio",4,"Executou Huss e condenou Wycliffe postumamente. Cem anos antes das 95 Teses, o método já estava definido."],
+["erasmo","Erasmo","1466-1536",1502,7,"pessoa",2,"Novum instrumentum (1516), o primeiro NT grego impresso. Satirizou Roma com ferocidade e mesmo assim brigou com Lutero pelo livre-arbítrio."],
+["lutero","Martinho Lutero","1483-1546",1517,3,"pessoa",23,"95 Teses, tradução alemã, Da vontade cativa. Autoridade e clareza das Escrituras, justificação pela fé somente, sacerdócio de todos os crentes."],
+["eck","João Eck","1486-1543",1521,8,"pessoa",4,"O polemista católico mais eficaz da geração. Em Leipzig levou Lutero a admitir que rejeitava a infalibilidade papal."],
+["zuinglio","Ulrico Zuínglio","1484-1531",1524,1,"pessoa",29,"Chegou sozinho ao sola fide e ao sola Scriptura, em paralelo com Lutero. Visão memorial da ceia, e condenação dos anabatistas."],
+["anabatistas","Anabatistas","séc. 16 até hoje",1527,0,"movimento",28,"Reforma radical: batismo de crentes, novo nascimento, não violência, discipulado, separação do mundo e cuidado com os pobres."],
+["schleitheim","Confissão de|Schleitheim","1527",1531,6,"documento",26,"Michael Sattler, martirizado em Zurique pouco depois. O documento fundador do anabatismo suíço e do sul da Alemanha.",-4],
+["melancton","Filipe Melâncton","1497-1560",1530,4,"pessoa",23,"Loci communes (1521), a primeira sistemática protestante. Redigiu Augsburgo e sua Apologia. Os três usos da lei são dele."],
+["augsburgo","Confissão de|Augsburgo","1530",1534,5,"documento",26,"Defesa do protestantismo que pudesse ser amplamente apoiada. Não convenceu Carlos V; vinte anos depois a Paz de Augsburgo a legalizou."],
+["calvino","João Calvino","1509-1564",1538,2,"pessoa",21,"As Institutas e os comentários. Capacidade rara de assimilar, sistematizar e comunicar: o nome virou sinônimo da própria tradição."],
+["loyola","Inácio de Loyola","1491-1556",1542,9,"pessoa",24,"Exercícios espirituais e a Companhia de Jesus. Educadores, missionários e pregadores a serviço do papado: a resposta católica com método."],
+["trento","Concílio|de Trento","1545-1563",1548,5,"concilio",23,"Dezenove anos em três fases. Vulgata oficial, interpretação reservada à igreja, justificação que inclui a santificação. Fixou Roma por quatro séculos."],
+["bullinger","Henrique|Bullinger","1504-1575",1552,1,"pessoa",26,"Sucedeu Zuínglio em Zurique. Escreveu a Segunda Helvética e assinou com Calvino o Consenso Tigurino sobre a ceia."],
+["knox","John Knox","c. 1513-1572",1557,0,"pessoa",27,"Discípulo de Calvino que tentou fazer na Escócia o que Calvino fez em Genebra. Livro de Disciplina, Livro de Ordem Comum, presbiterianismo."],
+["beza","Teodoro de Beza","1519-1605",1562,2,"pessoa",21,"Discípulo próximo de Calvino e guardião do legado. O rigor que impôs a Genebra é a base do puritanismo inglês."],
+["belga","Confissão belga","1561",1561,6,"documento",26,"Guy de Brey. Primeira confissão reformada dos Países Baixos, escrita para provar a legitimidade da doutrina protestante.",-10],
+["artigos39","Trinta e Nove|Artigos","1562",1562,5,"documento",26,"Padrão da Igreja da Inglaterra sob Elisabete I. Escritos de propósito para permitir alguma diversidade doutrinária.",30],
+["heidelberg","Catecismo de|Heidelberg","1563",1563,6,"documento",18,"129 perguntas em tom “singularmente gentil e pessoal”. Deslocou o fundamento da expiação da honra de Deus para a sua santidade.",44],
+["helvetica2","Segunda Confissão|Helvética","1566",1566,5,"documento",26,"Bullinger. A confissão reformada mais influente e completa do século, adotada na França, Hungria, Polônia e Escócia.",36],
+["ursino","Zacarias Ursino","1534-1583",1567,3,"pessoa",25,"Escreveu o Catecismo de Heidelberg, possivelmente com Oleviano. Difundiu o calvinismo na Alemanha e trabalhou a teologia da aliança."],
+["socianismo","Socianismo","sécs. 16-17",1574,10,"heresia",18,"Fausto e Lélio Socino. Razão acima de tudo, negação da divindade de Cristo, do pecado original e da satisfação. Antitrinitário."],
+["chemnitz","Martin Chemnitz","1522-1586",1572,4,"pessoa",23,"O principal teólogo alemão depois de Lutero. Mediou as brigas internas do luteranismo e escreveu o Exame do Concílio de Trento."],
+["concordia","Fórmula de|Concórdia","1577",1580,6,"documento",17,"Pacificou o luteranismo dividido. Entrou no Livro de Concórdia com Augsburgo e outros: o guia doutrinário da maioria dos luteranos."],
+["belarmino","Roberto|Belarmino","1542-1621",1586,8,"pessoa",4,"Jesuíta, arcebispo, inquisidor. Refutou a Reforma pela Roma pós-tridentina e proibiu Galileu de ensinar heliocentrismo."],
+["arminio","Jacó Armínio","1559-1609",1594,9,"pessoa",21,"Professor em Leiden que abandonou a predestinação reformada. Deus elege com base na presciência; a graça auxilia, mas é resistível."],
+["remonstrantes","Cinco Artigos dos|Remonstrantes","1610",1610,7,"documento",21,"Os sucessores de Armínio sintetizaram suas ideias em cinco protestos contra a ortodoxia reformada. Dort foi convocado por causa deles."],
+["dort","Cânones|de Dort","1619",1619,5,"documento",21,"Os cinco pontos do calvinismo, o TULIP. Com a Belga e Heidelberg, formam as Três Formas de Unidade."],
+["grocio","Hugo Grócio","1583-1645",1622,9,"pessoa",18,"Jurista, apologista e uma das maiores mentes da Holanda. Teve de fugir para a França por ser arminiano. Criou a teoria governamental da expiação."],
+["gerhard","John Gerhard","1582-1637",1624,4,"pessoa",20,"Loci theologici (1621): tratamento abrangente e claro de todas as doutrinas cristãs, o melhor exemplo da escolástica protestante."],
+["escolprot","Escolástica|protestante","fim séc. 16 - séc. 18",1634,0,"movimento",1,"Não é distorção de Lutero e Calvino, e sim tentativa conservadora de preservar o legado sob circunstâncias novas, contra Roma renovada e o socianismo."],
+["londres1","Primeira Confissão|de Londres","1644",1644,6,"documento",27,"A “constituição” dos batistas particulares. Cada igreja escolhe entre seus membros presbíteros e diáconos: congregacionalismo declarado."],
+["westminster","Confissão de fé|de Westminster","1647",1647,5,"documento",25,"Mais de 120 teólogos puritanos convocados pelo Parlamento. Soberania de Deus, teologia da aliança e uma exposição da falsa teologia romana."],
+["owen","John Owen","1616-1683",1650,2,"pessoa",18,"O puritano mais pesado. A morte da morte na morte de Cristo (1647) é a defesa clássica da expiação limitada."],
+["calov","Abraham Calov","1612-1686",1654,4,"pessoa",20,"Ortodoxia luterana radical. Criticava luteranos moderados e batia em católicos, reformados e remonstrantes na mesma página."],
+["savoy","Declaração|de Savoy","1658",1662,6,"documento",26,"Os congregacionais adotaram Westminster inteira e acrescentaram um adendo com os princípios do congregacionalismo."],
+["quenstedt","Johann|Quenstedt","1617-1688",1658,3,"pessoa",31,"Dogmático luterano, humilde e gentil com os oponentes, dizem. Sua sistemática rejeitou o quiliasmo em termos definitivos."],
+["turretin","Francis Turretin","1623-1687",1666,2,"pessoa",5,"Genebra, no auge da escolástica protestante. Suas Institutas foram o manual de Princeton até 1870 e moldaram a doutrina da inerrância de lá."],
+["riissen","Leonard Riissen","c. 1636-c. 1700",1674,1,"pessoa",21,"Holandês. Opôs-se ao arminianismo e difundiu Turretin por meio de um compêndio."],
+["heidegger","John Heidegger","1633-1698",1680,0,"pessoa",18,"Suíço, polemista contra Roma. Contribuiu para a Fórmula Helvética de Consenso, que defendeu Dort contra o amiraldianismo."],
+["spinoza","Baruch Spinoza","1632-1677",1672,11,"pessoa",5,"O Tratado teológico-político (1670) separa filosofia e teologia e abre a crítica bíblica moderna. Tudo o que vem depois responde a ele."],
+["londres2","Segunda Confissão|de Londres","1689",1689,5,"documento",28,"Westminster via Savoy, em chave batista. Imersão necessária; a lista dos elementos da adoração."],
+["hollaz","David Hollaz","c. 1647-1713",1702,4,"pessoa",31,"Examen theologicum (1707), escrito para alunos de curso preparatório. Argumentou que Apocalipse é obscuro demais para sustentar o quiliasmo."],
+["whitby","Daniel Whitby","séc. 17-18",1706,7,"pessoa",31,"Formulou o pós-milenarismo: o evangelho toma a terra, os judeus voltam, mil anos de ouro, e só então Cristo. Não consta do Glossário."],
+["wesley","John Wesley","1703-1791",1740,7,"pessoa",24,"Convertido em 1738 pela influência dos morávios e do testemunho de Lutero. Rejeitou a predestinação calvinista; graça preveniente e perfeição cristã."],
+["edwards","Jonathan Edwards","1703-1758",1746,3,"pessoa",31,"O maior teólogo americano. Levou o Primeiro Grande Avivamento e leu nele o prenúncio do milênio: o pós-milenarismo em versão puritana."],
+["kant","Immanuel Kant","1724-1804",1783,11,"pessoa",9,"Deus como completamente transcendental, fora do alcance da razão teórica. A teologia do século seguinte é toda reação a essa página."],
+["schleiermacher","Friedrich|Schleiermacher","1763-1834",1801,10,"pessoa",9,"Pai da teologia liberal. Religião como sentimento de dependência absoluta, não como doutrina. Reagiu a Kant e fundou o que Barth destruiria."],
+["darby","John Nelson|Darby","séc. 19",1832,8,"pessoa",31,"Irmandade de Plymouth. Igreja e Israel como dois povos distintos, e o arrebatamento antes da tribulação. Não consta do Glossário."],
+["finney","Charles Finney","1792-1875",1836,7,"pessoa",22,"Pai do avivamentismo moderno: publicidade, oratória nova, reuniões prolongadas, o “banco dos ansiosos”. Pós-milenarista e abolicionista."],
+["hodge","Charles Hodge","1797-1878",1844,2,"pessoa",31,"Cinquenta anos de Princeton. Sistemática em três volumes e a defesa do amilenarismo como “a doutrina comum da igreja”."],
+["shedd","W. G. T. Shedd","1820-1894",1864,1,"pessoa",31,"Dogmatic theology em três volumes, influenciada por Bacon e pelo realismo escocês. Amilenarista contra o pré-milenarismo em alta."],
+["vaticano1","Concílio|Vaticano I","1869-1870",1871,5,"concilio",4,"Pastor aeternus, 18 de julho de 1870: infalibilidade papal como dogma divinamente revelado. Séculos de prática, agora oficializados."],
+["moody","D. L. Moody","séc. 19",1876,7,"pessoa",31,"“Enxergo esse mundo como uma embarcação destruída.” Levou o pré-milenarismo dispensacionalista ao evangelismo de massa. Não consta do Glossário."],
+["blackstone","William|Blackstone","1878",1884,8,"pessoa",31,"Jesus is coming. Separou arrebatamento de revelação e peticionou ao governo americano por uma pátria judaica. Não consta do Glossário."],
+["clarke","William Newton|Clarke","1840-1912",1896,10,"pessoa",5,"Sua Outline of Christian theology (1894) é a teologia protestante liberal americana em estado puro."],
+["warfield","B. B. Warfield","1851-1921",1894,2,"pessoa",3,"Princeton. A defesa moderna da inspiração e da inerrância, mais evolução, avivamento, cessacionismo e santificação.",26],
+["strong","A. H. Strong","1836-1921",1908,7,"pessoa",31,"O último grande pós-milenarista de peso. Leu Apocalipse 20 como linguagem figurada sobre a igreja militante. Não consta do Glossário."],
+["chafer","Lewis Sperry|Chafer","1871-1952",1922,9,"pessoa",31,"Fundou Dallas. A igreja não pode passar pela tribulação porque a tribulação é ira, e a igreja é graça. Não consta do Glossário."],
+["barth","Karl Barth","1886-1968",1934,7,"pessoa",10,"Neo-ortodoxia. Rejeitou a formação liberal que recebera, negou a revelação geral e a teologia natural, e foi acusado de universalismo."],
+["brunner","Emil Brunner","1889-1966",1940,8,"pessoa",15,"Neo-ortodoxo ao lado de Barth, e famoso justamente pela briga com Barth sobre teologia natural."],
+["bultmann","Rudolf Bultmann","1884-1976",1948,9,"pessoa",19,"Desmitologização: tirar o mito para achar o sentido, lido pela filosofia existencialista. Dicotomia forte entre história e fé."],
+["vaticano2","Concílio|Vaticano II","1962-1965",1962,6,"concilio",26,"Liturgia da Palavra ao lado da Eucaristia, ecumenismo, a salvação dos não católicos. Roma fazendo, quatro séculos depois, parte do que a Reforma fez."],
+["lindsey","Hal Lindsey","1970",1972,8,"pessoa",31,"The late great planet Earth levou o arrebatamento pré-tribulacionista ao público secular americano. Não consta do Glossário."],
+["chicago1","Declaração de Chicago|(inerrância)","1978",1978,5,"documento",5,"O consenso evangélico sobre inspiração, autoridade e veracidade das Escrituras, formulado contra três séculos de crítica."],
+["chicago2","Declaração de Chicago|(hermenêutica)","1982",1985,6,"documento",8,"A sequência da anterior: se a Bíblia é inerrante, como se lê."],
+["lahaye","LaHaye|e Jenkins","1995-2007",1996,9,"pessoa",31,"Dezesseis volumes de Deixados para trás. O esquema de Darby vendido como ficção de aeroporto. Não consta do Glossário."]
+];
+const E=[
+["policarpo","ireneu","lin","Instruiu"],["papias","ireneu","lin","Citado por Ireneu na defesa do milênio"],
+["justino","taciano","lin","Discípulo dele"],["clemalex","origenes","lin","Sucedido na escola de Alexandria por"],
+["gnosticismo","marciao","lin","Condenado como herege depois de influenciado pelo"],
+["gnosticismo","taciano","lin","Taciano apostatou anos depois e aderiu ao"],
+["montanismo","tertuliano","lin","Tertuliano converteu-se ao"],["inacio","cipriano","lin","O monoepiscopado desenvolvido por"],
+["cipriano","gregmagno","lin","A estrutura hierárquica que ele desenhou chega a"],
+["gregmagno","vaticano1","lin","O papado que ele consolidou é dogmatizado em"],
+["atanasio","niceia","lin","Secretário em"],["eusebio","niceia","lin","Conselheiro de Constantino, peça central da controvérsia em"],
+["basilio","cp1","lin","Sua defesa da divindade do Espírito é sancionada em"],["gregnaz","cp1","lin","Foi líder em"],
+["gregnissa","cp1","lin","Capadócio, formulou a Trindade ratificada em"],["niceia","cp1","lin","Ratificado por"],
+["ambrosio","agostinho","lin","Sua pregação levou à conversão de"],
+["ticonio","agostinho","lin","Suas sete regras moldaram a hermenêutica e a escatologia de"],
+["cirilo","efeso","lin","Presidiu"],["leao","calcedonia","lin","Presidiu"],
+["calcedonia","cp3","lin","Pensamento calcedoniano reafirmado em"],["pseudodion","erigena","lin","Traduzido para o latim por"],
+["escolcat","anselmo","lin","Expoente inicial"],["escolcat","abelardo","lin","Expoente"],["escolcat","lombardo","lin","Expoente"],
+["escolcat","aquino","lin","Expoente máximo"],["escolcat","escoto","lin","Expoente"],
+["hugo","andre","lin","Fundou a escola vitorina seguida por"],["hugo","ricardo","lin","Escola vitorina"],
+["ricardo","boaventura","lin","Exerceu grande influência sobre"],
+["lombardo","aquino","lin","As Sentenças foram comentadas por"],["lombardo","escoto","lin","As Sentenças foram comentadas por"],
+["aquino","trento","lin","Sua teologia foi endossada por"],["loyola","trento","lin","Os jesuítas como braço da resposta católica que se consolida em"],
+["wycliffe","huss","lin","Suas obras foram a base de"],["huss","lutero","lin","Linha pré-reformadora que desemboca em"],
+["agostinho","lutero","lin","A doutrina agostiniana da graça é redescoberta por"],
+["agostinho","calvino","lin","A predestinação agostiniana é retomada por"],
+["lutero","melancton","lin","Depois de Lutero, a principal influência na Reforma alemã"],
+["melancton","augsburgo","lin","Redigiu"],["melancton","chemnitz","lin","O legado luterano é preservado pela geração de"],
+["chemnitz","concordia","lin","Contribuição decisiva para"],["augsburgo","concordia","lin","Incluída com ela no Livro de Concórdia"],
+["zuinglio","bullinger","lin","Sucedido em Zurique por"],["bullinger","helvetica2","lin","Escreveu"],
+["calvino","beza","lin","Discípulo próximo e colaborador"],["calvino","knox","lin","Discípulo dele"],
+["ursino","heidelberg","lin","Escreveu"],["anselmo","heidelberg","lin","A teoria da satisfação reaparece, com fundamento deslocado, em"],
+["anabatistas","schleitheim","lin","Documento fundador de"],
+["belga","dort","lin","Confirmada como uma das Três Formas de Unidade por"],
+["heidelberg","dort","lin","Confirmado como uma das Três Formas de Unidade por"],
+["arminio","remonstrantes","lin","Seus sucessores sintetizaram suas ideias em"],
+["beza","westminster","lin","Assentou as bases do puritanismo que produziria"],
+["westminster","savoy","lin","Adotada com adendo congregacional em"],
+["savoy","londres2","lin","Influenciou"],["londres1","londres2","lin","Antecedeu"],
+["escolprot","gerhard","lin","Expoente"],["escolprot","calov","lin","Expoente"],["escolprot","quenstedt","lin","Expoente"],
+["escolprot","hollaz","lin","Expoente"],["escolprot","turretin","lin","Expoente"],["escolprot","riissen","lin","Expoente"],
+["turretin","riissen","lin","Promovido em compêndio por"],
+["turretin","heidegger","lin","Ambos contribuíram para a Fórmula Helvética de Consenso"],
+["turretin","hodge","lin","Manual de Princeton até 1870, nas mãos de"],["hodge","warfield","lin","Princeton"],
+["whitby","edwards","lin","Desenvolveram juntos o pós-milenarismo"],
+["edwards","finney","lin","O avivamentismo americano passa dele para"],
+["finney","strong","lin","O pós-milenarismo americano chega a"],
+["darby","moody","lin","Elementos dispensacionalistas fortes adotados por"],
+["darby","blackstone","lin","O arrebatamento pré-tribulacionista defendido por"],
+["moody","chafer","lin","Linhagem dispensacionalista"],["chafer","lindsey","lin","O esquema pré-tribulacionista popularizado por"],
+["lindsey","lahaye","lin","Sucesso comercial continuado por"],
+["kant","schleiermacher","lin","Reação à sua tese de que Deus é completamente transcendental"],
+["schleiermacher","clarke","lin","Fundamento do protestantismo liberal, típico em"],
+["barth","brunner","lin","Neo-ortodoxia compartilhada com"],
+["ireneu","gnosticismo","opp","Refutou sistematicamente, em Contra as heresias"],
+["clemalex","gnosticismo","opp","Combateu"],["tertuliano","gnosticismo","opp","Denunciou"],
+["tertuliano","marciao","opp","Contra Marcião"],["tertuliano","monarq","opp","Contra Práxeas"],
+["hipolito","monarq","opp","Expôs por dentro o monarquianismo dinamista"],
+["atanasio","ario","opp","Combateu por décadas, ao preço de cinco exílios"],
+["gregnaz","apolinario","opp","“O que não foi assumido, não foi curado”"],
+["cirilo","nestorio","opp","Doze anátemas contra"],["leao","eutico","opp","Denunciou, no Tomo"],
+["leao","pelagio","opp","Opôs-se ao pelagianismo"],["agostinho","pelagio","opp","Combateu"],["jeronimo","pelagio","opp","Combateu"],
+["cassiano","agostinho","opp","Atacou a doutrina da graça de"],
+["teodmops","origenes","opp","Rejeitou a corrente alexandrina de interpretação alegórica"],
+["anselmo","origenes","opp","Refutou a teoria do resgate pago a Satanás, que vem dele"],
+["abelardo","anselmo","opp","Teoria da influência moral, em oposição à satisfação de"],
+["bernardo","abelardo","opp","Defendeu que a igreja o condenasse"],
+["boaventura","aquino","opp","Resistiu ao renascimento aristotélico entre contemporâneos como"],
+["focio","cp1","opp","Contestou o acréscimo ocidental do filioque ao credo de 381"],
+["joaquim","agostinho","opp","Suas três eras contestaram o amilenarismo agostiniano dominante"],
+["wycliffe","latrao4","opp","Atacou a transubstanciação definida em"],
+["huss","latrao4","opp","Criticou a transubstanciação definida em"],
+["eck","lutero","opp","Forçou-o a admitir que rejeitava a infalibilidade papal"],
+["erasmo","lutero","opp","Escreveu em favor da liberdade da vontade, contradito em Da vontade cativa"],
+["belarmino","lutero","opp","Refutou as doutrinas da Reforma"],
+["zuinglio","lutero","opp","Discutiu em Marburgo contra a consubstanciação"],
+["lutero","schleitheim","opp","Combateu"],["zuinglio","schleitheim","opp","Combateu"],
+["zuinglio","anabatistas","opp","Condenou, e desenvolveu a defesa teológica do batismo infantil"],
+["chemnitz","trento","opp","Exame do Concílio de Trento"],
+["calov","remonstrantes","opp","Opôs-se a católicos, reformados e remonstrantes"],
+["owen","socianismo","opp","Defendeu a divindade de Cristo contra os socinianos"],
+["escolprot","socianismo","opp","Preservação do legado da Reforma contra o socianismo e a Roma renovada"],
+["riissen","arminio","opp","Opôs-se ao arminianismo"],
+["quenstedt","joaquim","opp","Rejeitou o quiliasmo que reaparece na linha de"],
+["hollaz","joaquim","opp","Apocalipse é obscuro demais para sustentar o quiliasmo"],
+["wesley","calvino","opp","Rejeitou a doutrina calvinista da predestinação"],
+["hodge","darby","opp","Acusou o pré-milenarismo de ser doutrina judaica"],
+["shedd","darby","opp","Objetou que o Credo Apostólico não menciona advento pré-milenar"],
+["warfield","clarke","opp","Defendeu inspiração e inerrância contra a teologia liberal"],
+["barth","schleiermacher","opp","Rejeitou a educação protestante liberal que recebera dele"],
+["brunner","barth","opp","Forte discordância sobre a teologia natural"],
+["chicago1","spinoza","opp","A inerrância evangélica se define contra a crítica bíblica aberta por"],
+["niceia","ario","cond","Condenou"],["cp1","apolinario","cond","Condenou"],
+["efeso","nestorio","cond","Condenou"],["efeso","teodmops","cond","Condenou sua doutrina da encarnação"],
+["calcedonia","eutico","cond","Condenou"],["calcedonia","ario","cond","Condenou"],
+["calcedonia","apolinario","cond","Condenou"],["calcedonia","nestorio","cond","Condenou"],
+["cartago","pelagio","cond","Condenou"],["orange","cassiano","cond","Encerrou a controvérsia semipelagiana aberta por"],
+["cp3","monotelismo","cond","Condenou"],["constanca","huss","cond","Executou-o na fogueira, em 1415"],
+["constanca","wycliffe","cond","Condenou-o postumamente; ossos exumados e queimados"],
+["trento","lutero","cond","Condenou as ideias dos reformadores"],
+["trento","calvino","cond","Condenou as ideias dos reformadores"],
+["dort","arminio","cond","As posições arminianas foram condenadas por"],
+["dort","remonstrantes","cond","Respondeu ponto a ponto"]
+];
+const ERAS=[["Igreja primitiva","c. 90 - 590",90,590],["Idade Média","590 - 1500",590,1500],["Reforma e pós-Reforma","1500 - 1700",1500,1700],["Período moderno","1700 - hoje",1700,2000]];
+const KIND={pessoa:"Pessoa",heresia:"Heresia",movimento:"Movimento",concilio:"Concílio",documento:"Confissão ou documento"};
+
+/* ===== layout ===== */
+const SEG=[[90,250,470],[250,520,860],[520,1020,280],[1020,1260,430],[1260,1500,300],[1500,1600,720],[1600,1700,680],[1700,1800,320],[1800,1900,380],[1900,2000,340]];
+const TOP=150,SLOTW=122,PADX=76;
+const W=PADX*2+11*SLOTW;
+let acc=0;const OFF=SEG.map(s=>{const o=acc;acc+=s[2];return o;});
+const H=TOP+acc+70;
+function yOf(y){for(let i=0;i<SEG.length;i++){const[a,b,h]=SEG[i];if(y<=b||i===SEG.length-1){const t=Math.max(0,Math.min(1,(y-a)/(b-a)));return TOP+OFF[i]+t*h;}}return TOP;}
+const xOf=s=>PADX+s*SLOTW;
+const nodes={},order=[];
+N.forEach(r=>{const o={id:r[0],lines:r[1].split("|"),dates:r[2],year:r[3],slot:r[4],kind:r[5],cap:r[6],note:r[7],dy:r[8]||0};o.x=xOf(o.slot);o.y=yOf(o.year)+o.dy;nodes[o.id]=o;order.push(o);});
+const out={},inc={};order.forEach(n=>{out[n.id]=[];inc[n.id]=[];});
+const edges=E.filter(e=>nodes[e[0]]&&nodes[e[1]]).map((e,i)=>{const o={i,f:e[0],t:e[1],ty:e[2],v:e[3]};out[o.f].push(o);inc[o.t].push(o);return o;});
+const seen={};edges.forEach(e=>{const k=[e.f,e.t].sort().join("~");seen[k]=(seen[k]||0)+1;e.bend=(seen[k]-1)*26;});
+
+/* ===== svg ===== */
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const svg=document.getElementById("tree");
+svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
+const defs=el("defs");
+[["lin","var(--lin2)"],["opp","var(--opp2)"],["cond","var(--cond2)"]].forEach(([k,c])=>{
+  const m=el("marker",{id:"a-"+k,viewBox:"0 0 8 8",refX:"7.2",refY:"4",markerWidth:"5.6",markerHeight:"5.6",orient:"auto-start-reverse"});
+  m.appendChild(el("path",{d:"M0.5 0.8 L7.4 4 L0.5 7.2 Z",fill:c}));defs.appendChild(m);});
+svg.appendChild(defs);
+const gB=el("g");
+ERAS.forEach((e,i)=>{const y1=yOf(e[2]),y2=yOf(e[3]);
+  if(i%2===1)gB.appendChild(el("rect",{x:0,y:y1,width:W,height:y2-y1,class:"band"}));
+  gB.appendChild(el("line",{x1:0,y1:y1,x2:W,y2:y1,class:"bandline"}));
+  const t=el("text",{x:14,y:y1+22,class:"bandlabel"});t.textContent=e[0]+"  ·  "+e[1];gB.appendChild(t);});
+svg.appendChild(gB);
+const gZ=el("g");
+[4.6,6.6].forEach(s=>gZ.appendChild(el("line",{x1:xOf(s),y1:TOP-46,x2:xOf(s),y2:H-40,class:"zoneline"})));
+[["Transmissão",xOf(2),"var(--lin)"],["Decisão",xOf(5.5),"var(--cond)"],["Contestação",xOf(9),"var(--opp)"]].forEach(([l,x,c])=>{
+  const t=el("text",{x,y:TOP-58,class:"zonecap",fill:c,"text-anchor":"middle"});t.textContent=l;gZ.appendChild(t);});
+[100,200,300,400,500,700,900,1100,1300,1500,1550,1600,1650,1700,1800,1900,1950,2000].forEach(y=>{
+  const t=el("text",{x:W-12,y:yOf(y)+3,class:"tick","text-anchor":"end"});t.textContent=y;gZ.appendChild(t);});
+svg.appendChild(gZ);
+const gE=el("g");
+edges.forEach(e=>{const a=nodes[e.f],b=nodes[e.t],dy=b.y-a.y,k=Math.max(26,Math.abs(dy)*.38),bx=e.bend;
+  const d=`M ${a.x} ${a.y} C ${a.x+bx} ${a.y+(dy>0?k:-k)}, ${b.x+bx} ${b.y-(dy>0?k:-k)}, ${b.x} ${b.y}`;
+  const p=el("path",{d,class:"edge "+e.ty,"marker-end":"url(#a-"+e.ty+")"});e.node=p;gE.appendChild(p);});
+svg.appendChild(gE);
+const gN=el("g");
+order.forEach(n=>{
+  const g=el("g",{class:"node",tabindex:"0",role:"button"});g.dataset.id=n.id;
+  if(!out[n.id].length&&!inc[n.id].length)g.classList.add("iso");
+  const mk=el("g",{class:"mk"});
+  if(n.kind==="pessoa")mk.appendChild(el("circle",{cx:n.x,cy:n.y,r:5,fill:"var(--ink)"}));
+  else if(n.kind==="heresia")mk.appendChild(el("circle",{cx:n.x,cy:n.y,r:5.2,fill:"var(--bg)",stroke:"var(--opp)","stroke-width":2.2}));
+  else if(n.kind==="movimento")mk.appendChild(el("circle",{cx:n.x,cy:n.y,r:5.4,fill:"var(--bg)",stroke:"var(--ink2)","stroke-width":1.7,"stroke-dasharray":"2.6 2.2"}));
+  else if(n.kind==="concilio")mk.appendChild(el("rect",{x:n.x-4.8,y:n.y-4.8,width:9.6,height:9.6,fill:"var(--cond)",transform:`rotate(45 ${n.x} ${n.y})`}));
+  else mk.appendChild(el("rect",{x:n.x-4.6,y:n.y-4.6,width:9.2,height:9.2,fill:"var(--bg)",stroke:"var(--cond)","stroke-width":2,rx:1}));
+  g.appendChild(mk);
+  const t=el("text",{x:n.x,y:n.y+17,class:"nm","text-anchor":"middle"});
+  n.lines.forEach((ln,i)=>{const s=el("tspan",{x:n.x,dy:i?13:0});s.textContent=ln;t.appendChild(s);});
+  g.appendChild(t);
+  const d=el("text",{x:n.x,y:n.y+17+n.lines.length*13,class:"dt","text-anchor":"middle"});d.textContent=n.dates;g.appendChild(d);
+  g.appendChild(el("rect",{class:"hit",x:n.x-SLOTW/2+2,y:n.y-16,width:SLOTW-4,height:26+n.lines.length*13}));
+  gN.appendChild(g);n.g=g;});
+svg.appendChild(gN);
+
+/* ===== pan + zoom ===== */
+const stage=document.getElementById("stage");
+let sc=1,tx=0,ty=0;
+const apply=()=>{svg.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`;};
+function fit(anim){
+  const w=innerWidth,h=innerHeight;
+  const s=Math.min((w-24)/W,(h-150)/H);
+  sc=Math.max(.12,s);tx=(w-W*sc)/2;ty=88;
+  if(anim){svg.style.transition="transform .5s var(--eo)";setTimeout(()=>svg.style.transition="",520);}
+  apply();
+}
+function zoomAt(f,cx,cy){
+  const ns=Math.max(.12,Math.min(4.5,sc*f));
+  tx=cx-(cx-tx)*(ns/sc);ty=cy-(cy-ty)*(ns/sc);sc=ns;apply();
+}
+let ptrs=new Map(),base=null,moved=false,downT=0;
+stage.addEventListener("pointerdown",e=>{
+  stage.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  moved=false;downT=Date.now();
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];base={d:Math.hypot(a.x-b.x,a.y-b.y),cx:(a.x+b.x)/2,cy:(a.y+b.y)/2,sc,tx,ty};}
+  stage.classList.add("drag");
+});
+stage.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const p=ptrs.get(e.pointerId),dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(Math.abs(dx)>3||Math.abs(dy)>3)moved=true;
+  if(ptrs.size===1){tx+=dx;ty+=dy;apply();p.x=e.clientX;p.y=e.clientY;}
+  else{
+    p.x=e.clientX;p.y=e.clientY;
+    if(ptrs.size===2&&base){
+      const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);
+      const ns=Math.max(.12,Math.min(4.5,base.sc*(d/base.d)));
+      const cx=(a.x+b.x)/2,cy=(a.y+b.y)/2;
+      tx=cx-(base.cx-base.tx)*(ns/base.sc);ty=cy-(base.cy-base.ty)*(ns/base.sc);sc=ns;apply();
+    }
+  }
+});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)base=null;if(!ptrs.size)stage.classList.remove("drag");};
+stage.addEventListener("pointerup",up);stage.addEventListener("pointercancel",up);
+stage.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.deltaY<0?1.14:1/1.14,e.clientX,e.clientY);},{passive:false});
+stage.addEventListener("click",e=>{
+  if(moved||Date.now()-downT>400)return;
+  const g=e.target.closest(".node");
+  if(g)select(g.dataset.id);else select(null);
+});
+document.getElementById("zin").onclick=()=>zoomAt(1.35,innerWidth/2,innerHeight/2);
+document.getElementById("zout").onclick=()=>zoomAt(1/1.35,innerWidth/2,innerHeight/2);
+document.getElementById("zfit").onclick=()=>{select(null);fit(true);};
+addEventListener("resize",()=>{});
+
+function center(id,z){
+  const n=nodes[id];const ns=z||Math.max(sc,.85);
+  svg.style.transition="transform .45s var(--eo)";
+  const px=innerWidth/2,py=innerHeight*(innerWidth<820?.34:.46);
+  tx=px-n.x*ns;ty=py-n.y*ns;sc=ns;apply();
+  setTimeout(()=>svg.style.transition="",470);
+}
+
+/* ===== sheets ===== */
+const scrim=document.getElementById("scrim");
+const sheets={d:document.getElementById("shDetail"),l:document.getElementById("shList"),g:document.getElementById("shLegend")};
+let open=null;
+function openSheet(k){
+  Object.values(sheets).forEach(s=>s.classList.remove("on"));
+  if(k){sheets[k].classList.add("on");scrim.classList.add("on");}
+  else scrim.classList.remove("on");
+  open=k;
+}
+scrim.addEventListener("click",()=>{openSheet(null);if(sel)select(null);});
+Object.entries(sheets).forEach(([k,s])=>{
+  const gr=s.querySelector(".grab");let y0=0,cur=0;
+  gr.addEventListener("pointerdown",e=>{gr.setPointerCapture(e.pointerId);y0=e.clientY;cur=0;s.style.transition="none";});
+  gr.addEventListener("pointermove",e=>{if(!y0)return;cur=Math.max(0,e.clientY-y0);if(innerWidth<820)s.style.transform=`translateY(${cur}px)`;});
+  gr.addEventListener("pointerup",()=>{s.style.transition="";s.style.transform="";if(cur>90){openSheet(null);if(k==="d"&&sel)select(null);}y0=0;});
+});
+
+/* ===== seleção ===== */
+let sel=null;
+function walk(id,dir){
+  const s=new Set(),st=[id],ed=new Set();
+  while(st.length){const c=st.pop();
+    (dir==="up"?inc[c]:out[c]).forEach(e=>{if(e.ty!=="lin")return;const nx=dir==="up"?e.f:e.t;ed.add(e.i);if(!s.has(nx)){s.add(nx);st.push(nx);}});}
+  return{n:s,e:ed};
+}
+const nm=id=>nodes[id].lines.join(" ");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function select(id,noCenter){
+  sel=id;
+  document.querySelectorAll(".node").forEach(g=>g.classList.remove("on","sel","hit2"));
+  edges.forEach(e=>e.node.classList.remove("on"));
+  if(!id){svg.classList.remove("foc");openSheet(null);return;}
+  svg.classList.add("foc");
+  const u=walk(id,"up"),d=walk(id,"down");
+  const on=new Set([id,...u.n,...d.n]),oe=new Set([...u.e,...d.e]);
+  [...inc[id],...out[id]].forEach(e=>{if(e.ty!=="lin"){oe.add(e.i);on.add(e.f);on.add(e.t);}});
+  on.forEach(x=>nodes[x]&&nodes[x].g.classList.add("on"));
+  oe.forEach(i=>edges[i].node.classList.add("on"));
+  nodes[id].g.classList.add("sel");
+  paintDetail(id);openSheet("d");
+  if(!noCenter)center(id);
+}
+function grp(t,c,items){
+  if(!items.length)return"";
+  return `<div class="rel ${c}"><h4>${t}</h4>${items.map(i=>`<button data-go="${i.id}"><strong>${esc(nm(i.id))}</strong><span>${esc(i.v)}</span></button>`).join("")}</div>`;
+}
+function paintDetail(id){
+  const n=nodes[id];
+  const R=(a,ty,k)=>a.filter(e=>e.ty===ty).map(e=>({id:e[k],v:e.v}));
+  const recv=R(inc[id],"lin","f"),give=R(out[id],"lin","t"),atk=R(out[id],"opp","t"),hit=R(inc[id],"opp","f"),cdo=R(out[id],"cond","t"),cdi=R(inc[id],"cond","f");
+  const none=!recv.length&&!give.length&&!atk.length&&!hit.length&&!cdo.length&&!cdi.length;
+  document.getElementById("scDetail").innerHTML=`
+    <p class="kind"><i class="dot ${n.kind}"></i>${KIND[n.kind]}</p>
+    <h2 class="dnm">${esc(nm(id))}</h2><p class="ddt">${esc(n.dates)}</p>
+    <p class="dno">${esc(n.note)}</p>
+    ${n.cap?`<span class="dcap">Capítulo ${n.cap}</span>`:""}
+    ${grp("Recebeu de","lin",recv)}${grp("Transmitiu a","lin",give)}
+    ${grp("Enfrentou","opp",atk)}${grp("Foi combatido por","opp",hit)}
+    ${grp("Condenou","cond",cdo)}${grp("Foi condenado por","cond",cdi)}
+    ${none?`<p class="nolink">O livro trata essa figura sem ligá-la diretamente a ninguém. Não é lacuna do app: é o que está no texto.</p>`:""}`;
+  document.getElementById("scDetail").scrollTop=0;
+  document.querySelectorAll("#scDetail [data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go));
+}
+
+/* ===== lista ===== */
+let q="",kf="todos";
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const KF=[["todos","Todos"],["pessoa","Pessoas"],["heresia","Heresias"],["concilio","Concílios"],["documento","Confissões"],["movimento","Movimentos"]];
+function paintList(focus){
+  const hits=order.filter(n=>(kf==="todos"||n.kind===kf)&&(q.length<2||norm(nm(n.id)).includes(norm(q))||norm(n.note).includes(norm(q))));
+  let body="";
+  ERAS.forEach((e,i)=>{
+    const g=hits.filter(n=>n.year>=e[2]&&n.year<e[3]).sort((a,b)=>a.year-b.year);
+    if(!g.length)return;
+    body+=`<div class="erah"><h3>${e[0]}</h3><span>${e[1]}</span></div>`;
+    body+=g.map(n=>`<button class="row" data-jump="${n.id}"><i class="dot ${n.kind}"></i><span class="n">${esc(nm(n.id))}</span><span class="d">${esc(n.dates)}</span></button>`).join("");
+  });
+  if(!hits.length)body=`<p class="none">Nada com esse nome.</p>`;
+  document.getElementById("scList").innerHTML=`
+    <h2 class="sh-h">Buscar</h2>
+    <p class="sh-s">${order.length} verbetes e ${edges.length} vínculos. Toque num nome para ir até ele no diagrama.</p>
+    <label class="srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="qi" type="search" placeholder="Nome ou tema" value="${esc(q)}" autocomplete="off"></label>
+    <div class="chips">${KF.map(f=>`<button class="c" data-kf="${f[0]}" aria-pressed="${kf===f[0]}">${f[1]}</button>`).join("")}</div>
+    ${body}`;
+  const qi=document.getElementById("qi");
+  qi.addEventListener("input",ev=>{const p=ev.target.selectionStart;q=ev.target.value;paintList(true);const x=document.getElementById("qi");x.focus();try{x.setSelectionRange(p,p);}catch(e){}});
+  if(focus)qi.focus();
+  document.querySelectorAll("#scList [data-kf]").forEach(b=>b.onclick=()=>{kf=b.dataset.kf;paintList();});
+  document.querySelectorAll("#scList [data-jump]").forEach(b=>b.onclick=()=>{const id=b.dataset.jump;openSheet(null);setTimeout(()=>select(id),160);});
+}
+document.getElementById("bSearch").onclick=()=>{if(open==="l"){openSheet(null);return;}paintList(false);openSheet("l");};
+
+/* ===== legenda ===== */
+const F={lin:true,opp:true,cond:true};
+function paintLegend(){
+  const iso=order.filter(n=>!out[n.id].length&&!inc[n.id].length).length;
+  document.getElementById("scLegend").innerHTML=`
+    <h2 class="sh-h">Como ler</h2>
+    <p class="sh-s">Toque nas linhas para mostrar ou esconder cada tipo de vínculo.</p>
+    <div style="margin-top:14px">
+      <button class="lg" data-t="lin" aria-pressed="${F.lin}"><i class="dash"></i><span class="tx"><b>Transmissão</b><i>Quem ensinou, sucedeu ou redigiu. ${edges.filter(e=>e.ty==="lin").length} linhas.</i></span><span class="sw">${F.lin?"ON":"OFF"}</span></button>
+      <button class="lg" data-t="opp" aria-pressed="${F.opp}"><i class="dash"></i><span class="tx"><b>Oposição</b><i>Quem refutou, atacou ou discordou. ${edges.filter(e=>e.ty==="opp").length} linhas.</i></span><span class="sw">${F.opp?"ON":"OFF"}</span></button>
+      <button class="lg" data-t="cond" aria-pressed="${F.cond}"><i class="dash"></i><span class="tx"><b>Condenação</b><i>Decisão formal de concílio ou sínodo. ${edges.filter(e=>e.ty==="cond").length} linhas.</i></span><span class="sw">${F.cond?"ON":"OFF"}</span></button>
+    </div>
+    <div class="stg"><div><b>${order.length}</b><span>verbetes</span></div><div><b>${edges.length}</b><span>vínculos</span></div><div><b>${iso}</b><span>sem vínculo</span></div></div>
+    <div class="zone">
+      <div class="zl"><b>Esquerda · transmissão</b><span>A linha que o livro segue como continuidade ortodoxa.</span></div>
+      <div class="zc"><b>Centro · decisão</b><span>Concílios, credos e confissões: o que a igreja resolveu oficialmente.</span></div>
+      <div class="zr"><b>Direita · contestação</b><span>Heresias, tradições rivais e os interlocutores de quem essa linha se distingue.</span></div>
+    </div>
+    <p class="warn">Essa divisão em três faixas é do livro, não da história. Allison escreve como evangélico reformado, e isso decide de que lado caem Aquino, Armínio, Wesley e Roma. Um tomista desenharia o mesmo diagrama espelhado.</p>
+    <p class="meth"><b>Método.</b> Só entram vínculos que o livro afirma. Verbos como “instruiu”, “discípulo de”, “refutou” e “condenou” são citados ou parafraseados de Allison, em geral do Glossário ou da seção histórica do capítulo indicado. Verbetes sem linha nenhuma não são erro: são figuras que o livro trata sem ligar a ninguém. Oito nomes do capítulo 31 não têm verbete no Glossário e estão sinalizados na descrição.</p>
+    <p class="meth">Gregg Allison, <b>Teologia Histórica: uma introdução ao desenvolvimento da doutrina cristã</b>. Vida Nova, 2017. Funciona offline, sem conta e sem servidor.</p>`;
+  document.querySelectorAll("#scLegend .lg").forEach(b=>b.onclick=()=>{
+    const t=b.dataset.t;F[t]=!F[t];
+    svg.classList.toggle({lin:"hl",opp:"ho",cond:"hc"}[t],!F[t]);
+    paintLegend();
+  });
+}
+document.getElementById("bLegend").onclick=()=>{if(open==="g"){openSheet(null);return;}paintLegend();openSheet("g");};
+
+/* ===== hint + PWA ===== */
+const hintEl=document.getElementById("hint");
+function hint(m,ms){hintEl.textContent=m;hintEl.classList.add("on");setTimeout(()=>hintEl.classList.remove("on"),ms||2600);}
+let dp=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;document.getElementById("install").classList.add("on");});
+document.getElementById("install").onclick=async()=>{
+  if(!dp){paintLegend();openSheet("g");hint("No iPhone: compartilhar → Adicionar à Tela de Início",4200);return;}
+  dp.prompt();await dp.userChoice;dp=null;document.getElementById("install").classList.remove("on");
+};
+addEventListener("appinstalled",()=>{document.getElementById("install").classList.remove("on");hint("Instalado");});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+addEventListener("keydown",e=>{if(e.key==="Escape"){select(null);openSheet(null);}});
+
+fit();
+setTimeout(()=>hint("Arraste para mover, belisque para aproximar",3400),700);
+</script>
+</body>
+</html>
